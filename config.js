@@ -62,7 +62,7 @@ const cloudinaryConfig = {
 const emailjsConfig = {
     publicKey: "-3FAZtiWeBm68egkw",
     serviceId: "service_yts30hb",
-    templateId: "template_11o4m9p"
+    templateId: "template_38fgeqn"
 };
 
 // ===== رابط Google Sheets (Apps Script Web App) =====
