@@ -286,6 +286,15 @@ function addToCart(productId) {
     updateCartUI();
     showNotification(`تم إضافة ${product.name} إلى السلة!`, 'success');
     openCart();
+
+    // 📊 Facebook Pixel: AddToCart
+    fbTrack('AddToCart', {
+        content_name: product.name,
+        content_ids: [product.id],
+        content_type: 'product',
+        value: product.afterDiscount || product.price || 0,
+        currency: 'DZD'
+    });
 }
 
 function removeFromCart(productId) {

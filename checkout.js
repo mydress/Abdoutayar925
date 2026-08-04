@@ -51,11 +51,21 @@ async function loadCheckoutProduct() {
                 info.innerHTML = "<p>المنتج غير موجود</p>";
                 return;
             }
+            const finalPrice = product.afterDiscount || product.price || 0;
+
+            // 📊 Facebook Pixel: InitiateCheckout
+            fbTrack('InitiateCheckout', {
+                value: finalPrice,
+                currency: 'DZD',
+                num_items: 1,
+                content_ids: [productId]
+            });
+
             info.innerHTML = `
                 <div class="card">
                     <h3>${product.name}</h3>
                     <p>${product.description}</p>
-                    <p><strong>السعر:</strong> ${product.afterDiscount || product.price || 0} دج</p>
+                    <p><strong>السعر:</strong> ${finalPrice} دج</p>
                     <p><strong>النوع:</strong> ${product.mode === "rent" ? "كراء" : "شراء"}</p>
                 </div>
             `;
@@ -71,6 +81,15 @@ async function loadCheckoutProduct() {
         return;
     }
     const subtotal = cartTotal(cart);
+
+    // 📊 Facebook Pixel: InitiateCheckout
+    fbTrack('InitiateCheckout', {
+        value: subtotal,
+        currency: 'DZD',
+        num_items: cart.reduce((sum, item) => sum + Number(item.quantity || 1), 0),
+        content_ids: cart.map(i => i.id)
+    });
+
     info.innerHTML = `
         <div class="card">
             <h3>ملخص الطلب</h3>
@@ -189,6 +208,15 @@ document.getElementById("checkoutForm").addEventListener("submit", async functio
         // 1. حفظ في قاعدة البيانات
         await dbAdd('orders', orderData);
         console.log("✅ تم حفظ الطلب في قاعدة البيانات");
+
+        // 📊 Facebook Pixel: Purchase (أهم حدث لقياس عائد الإعلانات)
+        fbTrack('Purchase', {
+            value: orderData.total,
+            currency: 'DZD',
+            content_name: orderData.productName,
+            content_ids: orderItems ? orderItems.map(i => i.productId) : [orderData.productId],
+            num_items: orderItems ? orderItems.reduce((s, i) => s + Number(i.quantity || 1), 0) : 1
+        });
 
         // 2. إرسال إلى Google Sheets
         try {
