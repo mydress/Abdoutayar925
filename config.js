@@ -24,30 +24,38 @@ const defaultStoreSettings = {
 const ADMIN_PASSWORD = "admin123";
 
 // ===== إعدادات Firebase (كما كانت - تعمل فوراً) =====
-const firebaseConfig = {
+  const firebaseConfig = {
 
-  apiKey: "AIzaSyBERbibMf6oQ7xcVL-8qHbWwAIQav3yiaw",
-  authDomain: "mydress-47603.firebaseapp.com",
-  databaseURL: "https://mydress-47603-default-rtdb.firebaseio.com",
-  projectId: "mydress-47603",
-  storageBucket: "mydress-47603.firebasestorage.app",
-  messagingSenderId: "513570993206",
-  appId: "1:513570993206:web:0dc73b3b1c9923b7b3d497",
-  measurementId: "G-TVNXYX2E9C"
+    apiKey: "AIzaSyArsYnAnlRTVtQcBZUyn4RvJLYraIglRPc",
 
-};
+    authDomain: "wahab-7676f.firebaseapp.com",
+
+    databaseURL: "https://wahab-7676f-default-rtdb.firebaseio.com",
+
+    projectId: "wahab-7676f",
+
+    storageBucket: "wahab-7676f.firebasestorage.app",
+
+    messagingSenderId: "883414751448",
+
+    appId: "1:883414751448:web:8a1d28b9bf3dbe82869fad",
+
+    measurementId: "G-1SBVFL1XBV"
+
+  };
+
 
 
 // ===== إعدادات Supabase (اختياري - غيّرها إذا تبي تستخدم Supabase) =====
 const supabaseConfig = {
-    url: "https://gjihgxdwumeekyrxcdsq.supabase.co",
-    anonKey: "sb_publishable_zYFSSc9ZWOQz733JFcx_LQ_6XHIAI8G"
+    url: "https://jvdvvauhekdoafebhark.supabase.co",
+    anonKey: "sb_publishable_fw7DOx3idN3cy1lqzOoe5w_JEMIRjYZ"
 };
 
 // ===== إعدادات Cloudinary (رفع الصور) =====
 const cloudinaryConfig = {
-    cloudName: "vrwknoae",
-    uploadPreset: "mydress"
+    cloudName: "qqitc5qc",
+    uploadPreset: "WAHAB-PHONE"
 };
 
 // ===== إعدادات EmailJS (إرسال الإيميلات) =====
