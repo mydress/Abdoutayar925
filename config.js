@@ -72,13 +72,13 @@ const googleSheetsUrl = "https://script.google.com/macros/s/AKfycbzvGFNJiBEzya6s
 // 👇 ضع هنا رقم البيكسل (Pixel ID) الخاص بك من Meta Events Manager
 //    Meta Events Manager → Data Sources → اختر البيكسل → Settings → Pixel ID
 const facebookPixelConfig = {
-    pixelId: "YOUR_PIXEL_ID_HERE",       // مثال: "1234567890123456"
+    pixelId: "2775905706122377",       // مثال: "1234567890123456"
 
     // 👇 الـ Access Token مطلوب فقط إذا فعّلت "Conversions API" (تتبع من طرف السيرفر، اختياري ومتقدم)
     //    Meta Events Manager → البيكسل → Settings → Conversions API → Generate Access Token
     //    ⚠️ لا تستخدم هذا التوكن مباشرة في كود المتصفح (JS) لأنه سري ويجب أن يبقى على سيرفر فقط.
     //    استخدمه فقط داخل Google Apps Script / سيرفر خاص، وليس هنا في config.js.
-    accessToken: "YOUR_CONVERSIONS_API_ACCESS_TOKEN"
+    accessToken: "EAASkjCZBfYh4BSK8ZC18Ikkft2S9GsBVXWRrxYoTu5EG13ZAvvlWCwFARNgkpjSWOn2ZCRPjl6k8HwljMwZCZCC9qXfjtfNAZCWTAWoItYugvZC7xygAHgOMvQC4icLS5g7gJi5s4X5BtseQsJXMeAyRFHj20DCkLoolm1wBU4jUWBwFFITHKZBD3vQcXOOX3MgZDZD"
 };
 
 // ===== دوال مساعدة =====
